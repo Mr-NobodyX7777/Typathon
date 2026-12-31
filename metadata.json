@@ -1,0 +1,6 @@
+{
+  "name": "PulseType",
+  "description": "Neon falling-word typing arcade with real-time multiplayer, boss battles, power-ups, adaptive difficulty, analytics, and a Flutter VS Code blueprint.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

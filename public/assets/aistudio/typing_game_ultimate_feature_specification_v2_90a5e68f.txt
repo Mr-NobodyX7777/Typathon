@@ -1,0 +1,386 @@
+TYPING GAME – ULTIMATE FEATURE SPECIFICATION (V2.0)
+====================================================
+
+PURPOSE
+-------
+A polished typing arcade game that combines typing-speed practice and accuracy
+training with falling-word action gameplay, progression, customization, and
+detailed performance analytics.
+
+This specification combines:
+1. Features visible or reasonably identifiable in the uploaded reference video.
+2. The falling-word mechanic specifically requested by the user.
+3. Additional gameplay, progression, analytics, audio, and customization
+   features proposed for the expanded version.
+
+FEATURE STATUS NOTE
+-------------------
+The reference video is only the source for the features identified as visible
+in the original feature list. The falling-word mechanic is an additional user
+requirement. The remaining features in this expanded specification are proposed
+features for the game; they should not be interpreted as features already
+present in the video.
+
+1. TYPING TEST INTERFACE
+------------------------
+- Interactive typing test.
+- Words or text prompts displayed for the player to type.
+- Real-time character and word highlighting.
+- Visual indication of typing progress.
+- Keyboard-based input.
+- Dynamic word positioning across the typing area.
+- Animated visual feedback while typing.
+- Minimal-distraction typing environment.
+- Clear indication of the word currently being typed.
+- Support for word-based and text-based typing exercises.
+- Immediate feedback for correct and incorrect keystrokes.
+
+2. FALLING-WORD GAMEPLAY MECHANIC
+---------------------------------
+- Words appear at the top of the game screen.
+- Each word falls downward toward the bottom of the screen.
+- The player must type a falling word correctly before it reaches the bottom.
+- When the player types a word correctly, that word is immediately destroyed.
+- Use satisfying destruction effects such as a burst, particle explosion, or
+  dissolving animation.
+- Multiple words can fall simultaneously.
+- The player chooses which falling word to type and destroy first.
+- Clearly identify the word currently being typed.
+- Incorrect characters do not destroy the word.
+- Track words that reach the bottom without being completed.
+- Provide clear feedback when a word is destroyed, missed, or typed incorrectly.
+- Allow falling speed to increase as the score, wave, or difficulty increases.
+- Allow word spawn frequency to increase as difficulty rises.
+- Keep the gameplay readable and fair when multiple words are on screen.
+- Provide settings for falling speed and word spawn frequency where appropriate.
+- Track total words spawned, destroyed, and missed.
+- Include optional lives or a health system for missed words.
+- Make the game-over condition configurable by game mode.
+
+3. GAMEPLAY ENHANCEMENTS
+------------------------
+3.1 Multiple Falling Words
+- Several words fall at the same time.
+- Players decide which word to destroy first.
+- Word selection and typing should remain clear when several words are visible.
+- Difficulty can increase by adding more simultaneous words.
+
+3.2 Destruction Effects
+- Different visual effects when words are destroyed.
+- Particle bursts, dissolving effects, or energy explosions.
+- Special destruction effects for long words, streaks, or bonus targets.
+- Effects should be visually satisfying without obscuring other words.
+
+3.3 Boss Battles
+- Special long words or sentences appear as boss challenges.
+- Bosses have a visible health bar.
+- Correctly typing the required word or text damages the boss.
+- Boss encounters can have unique visual and audio effects.
+- Boss difficulty can increase across levels or waves.
+
+3.4 Power-Ups
+- Slow down falling words temporarily.
+- Destroy all normal words currently on screen.
+- Freeze falling words temporarily.
+- Activate a score multiplier.
+- Make power-ups earnable through gameplay or special achievements.
+- Show clear activation indicators and remaining effect duration.
+- Balance power-ups so they help without removing the typing challenge.
+
+3.5 Combo and Streak System
+- Consecutive correctly typed words build a combo.
+- Higher combos increase the score multiplier.
+- Incorrect typing or missed words can break a streak, according to the mode.
+- Display the current combo and multiplier clearly.
+- Reward long, accurate streaks with bonus points or visual effects.
+
+3.6 Lives and Missed Words
+- Track words that reach the bottom without being completed.
+- Use a lives, health, or penalty system in modes that need it.
+- Show remaining lives or health clearly.
+- Provide a clear game-over state when the mode's failure condition is met.
+
+4. GAME MODES
+--------------
+4.1 Survival Mode
+- Survival typing mode (shown in the reference video).
+- Survive increasingly difficult waves of falling words.
+- The game ends when the player runs out of lives or reaches the mode's
+  configured failure condition.
+- Track survival time, score, accuracy, and words destroyed.
+
+4.2 Time Attack
+- Destroy as many words as possible within a selected time limit.
+- Suggested durations: 30, 60, or 120 seconds.
+- Display a countdown timer.
+- Record score, WPM, accuracy, and words destroyed.
+
+4.3 Endless Mode
+- No fixed time limit.
+- Difficulty continuously increases.
+- Continue until the player loses according to the mode's failure condition.
+- Track the longest survival time and highest score.
+
+4.4 Practice Mode
+- Practice without pressure or a game-over condition.
+- Practice specific words, letters, numbers, and difficult combinations.
+- Allow the player to focus on accuracy or speed.
+- Provide feedback and optional hints.
+
+4.5 Speed Challenge
+- Test the player's maximum typing speed.
+- Increase word speed or challenge intensity progressively.
+- Track peak WPM and accuracy.
+- Provide a focused challenge with minimal distractions.
+
+4.6 Difficulty Settings
+- Include difficulty choices such as Easy, Medium, and Hard.
+- Difficulty can affect falling speed, word spawn frequency, word length,
+  simultaneous words, and challenge intensity.
+- Medium difficulty is shown in the reference video.
+- Provide mode-specific difficulty settings and performance tracking.
+
+5. ADAPTIVE DIFFICULTY SYSTEM
+-----------------------------
+- Observe the player's typing speed and accuracy during gameplay.
+- Adjust challenge intensity based on demonstrated performance.
+- Increase falling speed when the player consistently performs well.
+- Introduce more simultaneous words when appropriate.
+- Unlock special challenge waves when the player maintains a high accuracy.
+- Reduce difficulty slightly when the player repeatedly struggles, where
+  adaptive assistance is enabled.
+- Avoid sudden or unfair difficulty changes.
+- Allow players to disable adaptive difficulty and choose a fixed difficulty.
+- Explain or indicate when adaptive difficulty changes the challenge.
+
+6. LIVE PERFORMANCE TRACKING
+----------------------------
+- Real-time Words Per Minute (WPM) measurement.
+- Typing accuracy percentage.
+- Error tracking.
+- Typing progress visualization.
+- Performance statistics displayed alongside the typing area.
+- Statistics update during the typing session.
+- Current combo and score multiplier.
+- Words destroyed and words missed.
+- Current score and remaining lives/health where applicable.
+- Current wave, level, or elapsed time where applicable.
+
+7. PERFORMANCE GRAPH AND ANALYTICS
+----------------------------------
+- Live typing performance graph.
+- Graph plotting typing speed over time.
+- Visual performance trend.
+- Reference or target line for comparing performance.
+- Graph updates during the typing session.
+- WPM history across sessions.
+- Accuracy trends over time.
+- Identify frequently mistyped letters.
+- Identify slow letter combinations.
+- Detect words that cause repeated mistakes.
+- Track improvement by difficulty level and game mode.
+- Generate personal typing improvement reports.
+- Recommend practice exercises based on the player's weaknesses.
+- Compare current performance against personal records.
+- Present analytics in an understandable dashboard.
+
+8. RESULTS AND STATISTICS
+-------------------------
+- Results screen after a typing session.
+- Overall grade (a B grade is shown in the reference video).
+- Typing score.
+- Accuracy percentage (approximately 88% is shown in the reference video).
+- Session duration.
+- Additional performance metrics.
+- Visual score presentation.
+- Final WPM and peak WPM.
+- Total words typed.
+- Correct and incorrect characters or words.
+- Words destroyed and words missed.
+- Longest combo and highest multiplier.
+- Survival time, wave, or level reached where applicable.
+- Power-ups used and bosses defeated where applicable.
+- Personal-best comparison.
+- Option to retry or return to the game menu.
+
+9. PROGRESSION AND REWARDS
+--------------------------
+- XP and player leveling system.
+- Unlockable achievements.
+- Daily typing challenges.
+- Daily login rewards.
+- Personal best records.
+- Unlockable themes and backgrounds.
+- Unlockable word destruction effects.
+- Player statistics and historical performance.
+- Global leaderboard.
+- Friends leaderboard.
+- Achievement badges.
+- Rewards for reaching typing milestones.
+- Progress tracking across game modes.
+- Clear display of XP earned, level progress, and unlocked rewards.
+
+10. AUDIO AND VISUAL FEEDBACK
+-----------------------------
+- Sound when a word is destroyed.
+- Different sound for incorrect typing.
+- Combo activation sound.
+- Boss appearance sound.
+- Level-up sound.
+- Background music that can change with game intensity.
+- Animated score counters.
+- Screen shake when destroying special words.
+- Optional slow-motion effect during special events.
+- Distinct audio/visual feedback for power-ups.
+- Distinct feedback for missed words and game-over events.
+- Controls to mute sound effects and background music independently.
+
+11. USER INTERFACE AND NAVIGATION
+---------------------------------
+- Dark mode interface.
+- Blue neon visual theme.
+- Sidebar navigation.
+- Top navigation bar.
+- User profile/avatar area.
+- Notification icon.
+- Settings and configuration controls.
+- Multiple navigation tabs.
+- Central typing/gameplay workspace.
+- Dedicated areas for game modes, statistics, achievements, and settings.
+- Clear score, WPM, accuracy, combo, and game-state indicators.
+- Clear menus for starting, pausing, resuming, restarting, and leaving a game.
+
+12. VISUAL DESIGN AND ANIMATIONS
+-------------------------------
+- Glowing blue graphical background.
+- Neon-highlighted typing elements.
+- Animated transitions.
+- Rounded interface components.
+- High-contrast typography.
+- Green action buttons.
+- Compact statistics panels.
+- Gaming-inspired interface design.
+- Falling-word animation.
+- Word destruction animation when a word is typed correctly.
+- Clear visual effects for missed words and incorrect typing.
+- Animated combo and multiplier effects.
+- Boss and power-up animations.
+- Optional screen shake and slow-motion effects.
+- Visual effects should not make words difficult to read.
+
+13. CUSTOMIZATION AND SETTINGS
+------------------------------
+- Multiple visual themes.
+- Custom background effects.
+- Adjustable falling-word speed.
+- Adjustable word spawn frequency.
+- Sound effects toggle.
+- Background music toggle.
+- Custom keyboard sound effects.
+- Adjustable animation intensity.
+- Fullscreen mode.
+- Custom word lists.
+- Multiple language support.
+- Adjustable font size.
+- Accessibility options for readability and visual effects.
+- Option to enable or disable adaptive difficulty.
+- Control settings for game effects and feedback.
+- Allow players to choose supported difficulty and gameplay preferences.
+
+14. LEADERBOARDS AND SOCIAL FEATURES
+-----------------------------------
+- Global leaderboard.
+- Friends leaderboard.
+- Compare scores by game mode and difficulty.
+- Display player rankings and personal bests.
+- Daily or periodic leaderboard challenges.
+- Optional friend-based competition.
+- Clearly distinguish verified scores from practice or custom sessions
+  if score integrity is relevant.
+- Social features should be optional and should not interfere with offline play.
+
+15. FEATURE SUMMARY
+------------------
+CORE TYPING:
+- Interactive keyboard typing.
+- Word and character highlighting.
+- Immediate typing feedback.
+- Live WPM and accuracy.
+
+ARCADE GAMEPLAY:
+- Words fall from the top of the screen.
+- Multiple words can fall simultaneously.
+- Correctly typed words are destroyed with animations.
+- Missed words are tracked.
+- Combos, score multipliers, lives, and increasing difficulty.
+- Boss battles and power-ups.
+
+GAME MODES:
+- Survival.
+- Time Attack.
+- Endless.
+- Practice.
+- Speed Challenge.
+- Easy, Medium, and Hard difficulty.
+- Optional adaptive difficulty.
+
+PERFORMANCE:
+- Live WPM.
+- Accuracy and error tracking.
+- Performance graph.
+- WPM and accuracy history.
+- Weak-letter and weak-combination analysis.
+- Personalized practice recommendations.
+
+RESULTS:
+- Grade and score.
+- Accuracy and session duration.
+- Words destroyed and missed.
+- Combo and multiplier records.
+- Personal-best comparisons.
+
+PROGRESSION:
+- XP and levels.
+- Achievements and badges.
+- Daily challenges and rewards.
+- Unlockable themes and effects.
+- Leaderboards and friends rankings.
+
+INTERFACE AND CUSTOMIZATION:
+- Dark mode and neon blue theme.
+- Sidebar and top navigation.
+- Profile, notifications, and settings.
+- Multiple themes and backgrounds.
+- Audio controls and animation settings.
+- Fullscreen and accessibility options.
+
+16. IMPLEMENTATION PRIORITY GUIDANCE
+------------------------------------
+Recommended first implementation:
+- Core typing input and word matching.
+- Falling words and correct-word destruction.
+- Multiple simultaneous falling words.
+- WPM, accuracy, score, and error tracking.
+- Missed-word handling and lives.
+- Survival, Time Attack, and Practice modes.
+- Combo and score multiplier.
+- Difficulty settings.
+- Results screen and local personal-best records.
+
+Recommended second implementation:
+- Endless and Speed Challenge modes.
+- Power-ups and boss battles.
+- Performance graphs and detailed analytics.
+- XP, levels, achievements, and daily challenges.
+- More visual themes and sound effects.
+- Adaptive difficulty.
+
+Optional later expansion:
+- Global and friends leaderboards.
+- Online accounts and social features.
+- Additional languages and custom word packs.
+- More unlockable effects, themes, and advanced customization.
+
+Implementation should be modular so that optional features can be added without
+rewriting the core typing and falling-word gameplay systems.
+

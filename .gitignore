@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local updater/release artifacts
+release/
+.typathon-version.json
+.typathon-backup/
+.typathon-failed
+.data/
