@@ -10,7 +10,6 @@ import {
   Gamepad2,
   Volume2,
   RefreshCw,
-  FileArchive,
   MousePointer2,
   Upload,
 } from 'lucide-react';
@@ -25,8 +24,6 @@ import {
 import { detectPlatformInfo, useGpuInfo, useOnlineStatus } from '../hooks/useHardware';
 import { arcadeAudio } from '../utils/audio';
 import { WORDS_EN } from '../data/words';
-import { PWAInstallButton } from './PWAInstallButton';
-import { downloadProjectZip } from '../utils/downloadZip';
 
 interface WebRuntimeViewProps {
   theme: ThemeConfig;
@@ -72,7 +69,6 @@ export const WebRuntimeView: React.FC<WebRuntimeViewProps> = ({
   });
   const [swState, setSwState] = useState<string>('Checking…');
   const [cacheNotice, setCacheNotice] = useState<string>('');
-  const [zipLoading, setZipLoading] = useState(false);
   const pointerAreaRef = useRef<HTMLButtonElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -160,17 +156,6 @@ export const WebRuntimeView: React.FC<WebRuntimeViewProps> = ({
     e.target.value = '';
   };
 
-  const handleDownloadZip = async () => {
-    setZipLoading(true);
-    try {
-      const res = await downloadProjectZip();
-      setCacheNotice(res.message);
-    } finally {
-      setZipLoading(false);
-      window.setTimeout(() => setCacheNotice(''), 4000);
-    }
-  };
-
   const handleTestPointerLock = () => {
     if (document.pointerLockElement) {
       document.exitPointerLock?.();
@@ -183,22 +168,10 @@ export const WebRuntimeView: React.FC<WebRuntimeViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold text-white tracking-tight">Local Web Runtime & Export</h2>
+          <h2 className="text-2xl font-bold text-white tracking-tight">Local Web Runtime</h2>
           <p className="text-sm text-slate-400">
             Live browser capabilities powering PulseType: sandboxed execution, WebAssembly, GPU shaders, IndexedDB, offline Service Worker, and hardware APIs.
           </p>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <PWAInstallButton />
-          <button
-            onClick={handleDownloadZip}
-            disabled={zipLoading}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
-          >
-            <FileArchive className="w-4 h-4" />
-            {zipLoading ? 'Preparing ZIP…' : 'Download Game ZIP'}
-          </button>
         </div>
       </div>
 
@@ -207,26 +180,6 @@ export const WebRuntimeView: React.FC<WebRuntimeViewProps> = ({
           {cacheNotice}
         </div>
       )}
-
-      {/* Downloadable ZIP Package Highlight */}
-      <div
-        className="p-6 rounded-2xl border flex flex-wrap items-center justify-between gap-4"
-        style={{ backgroundColor: theme.panelBg, borderColor: theme.border }}
-      >
-        <div className="space-y-1 max-w-2xl">
-          <h3 className="text-base font-bold text-white">Portable Local Web Bundle (pulsetype-game.zip)</h3>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Includes the full React + Vite + WebAssembly + GPU Shader + IndexedDB + Service Worker + Express WebSocket source, PWA icons, and Flutter VS Code blueprint. Unzip anywhere and run <span className="font-mono text-sky-300">npm install && npm run dev</span>.
-          </p>
-        </div>
-        <button
-          onClick={handleDownloadZip}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-400/45 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/10 transition-colors cursor-pointer whitespace-nowrap"
-        >
-          <Download className="w-3.5 h-3.5" />
-          pulsetype-game.zip
-        </button>
-      </div>
 
       {/* 8-Feature Capabilities Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">

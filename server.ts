@@ -5,7 +5,6 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { WebSocketServer, WebSocket } from 'ws';
 import crypto from 'crypto';
-import zlib from 'zlib';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -202,131 +201,6 @@ async function startServer() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, activeRooms: rooms.size, playersOnline: clientRoomMap.size });
-  });
-
-  // Strict PKZIP 2.0 archive builder (no streaming flag 0x08, no ZIP64 ver 45)
-  // Compatible with Windows Explorer, macOS Archive Utility, 7-Zip, WinRAR, and unzip
-  const CRC_TABLE = (() => {
-    const t = new Uint32Array(256);
-    for (let i = 0; i < 256; i++) {
-      let c = i;
-      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-      t[i] = c >>> 0;
-    }
-    return t;
-  })();
-
-  function crc32(buf: Buffer): number {
-    let c = 0xffffffff;
-    for (let i = 0; i < buf.length; i++) {
-      c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
-    }
-    return (c ^ 0xffffffff) >>> 0;
-  }
-
-  function collectProjectFiles(dir: string, relBase = ''): Array<{ relPath: string; absPath: string }> {
-    const IGNORED_DIRS = new Set(['node_modules', '.git', 'dist', '.data']);
-    const out: Array<{ relPath: string; absPath: string }> = [];
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-    for (const entry of entries) {
-      if (entry.name.endsWith('.zip')) continue;
-      // Never share secrets: skip .env files (the blank example is safe).
-      if (entry.name.toLowerCase().startsWith('.env') && entry.name !== '.env.example') continue;
-      if (entry.isDirectory()) {
-        if (IGNORED_DIRS.has(entry.name)) continue;
-        out.push(...collectProjectFiles(path.join(dir, entry.name), relBase ? `${relBase}/${entry.name}` : entry.name));
-      } else if (entry.isFile()) {
-        const relPath = relBase ? `${relBase}/${entry.name}` : entry.name;
-        out.push({ relPath, absPath: path.join(dir, entry.name) });
-      }
-    }
-    return out;
-  }
-
-  function buildClassicZip(files: Array<{ relPath: string; absPath: string }>, rootFolder = 'pulsetype-game'): Buffer {
-    const localParts: Buffer[] = [];
-    const centralParts: Buffer[] = [];
-    let offset = 0;
-    const now = new Date();
-    const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((now.getSeconds() >> 1) & 0x1f);
-    const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
-
-    for (const file of files) {
-      const raw = fs.readFileSync(file.absPath);
-      const compressed = zlib.deflateRawSync(raw, { level: 6 });
-      const crc = crc32(raw);
-      const zipName = Buffer.from(`${rootFolder}/${file.relPath.replace(/\\/g, '/')}`, 'utf-8');
-
-      // Local File Header (30 bytes + filename)
-      const localHeader = Buffer.alloc(30);
-      localHeader.writeUInt32LE(0x04034b50, 0); // signature
-      localHeader.writeUInt16LE(20, 4);         // version needed (2.0)
-      localHeader.writeUInt16LE(0x0800, 6);     // UTF-8 filename flag ONLY (no bit 3 data descriptor!)
-      localHeader.writeUInt16LE(8, 8);          // method: deflate
-      localHeader.writeUInt16LE(dosTime, 10);
-      localHeader.writeUInt16LE(dosDate, 12);
-      localHeader.writeUInt32LE(crc, 14);
-      localHeader.writeUInt32LE(compressed.length, 18);
-      localHeader.writeUInt32LE(raw.length, 22);
-      localHeader.writeUInt16LE(zipName.length, 26);
-      localHeader.writeUInt16LE(0, 28);         // extra len
-
-      localParts.push(localHeader, zipName, compressed);
-
-      // Central Directory Header (46 bytes + filename)
-      const cdHeader = Buffer.alloc(46);
-      cdHeader.writeUInt32LE(0x02014b50, 0); // signature
-      cdHeader.writeUInt16LE((3 << 8) | 20, 4); // version made by (Unix, PKZIP 2.0)
-      cdHeader.writeUInt16LE(20, 6);         // version needed (2.0)
-      cdHeader.writeUInt16LE(0x0800, 8);     // UTF-8 flag only
-      cdHeader.writeUInt16LE(8, 10);         // method: deflate
-      cdHeader.writeUInt16LE(dosTime, 12);
-      cdHeader.writeUInt16LE(dosDate, 14);
-      cdHeader.writeUInt32LE(crc, 16);
-      cdHeader.writeUInt32LE(compressed.length, 20);
-      cdHeader.writeUInt32LE(raw.length, 24);
-      cdHeader.writeUInt16LE(zipName.length, 28);
-      cdHeader.writeUInt16LE(0, 30);         // extra len
-      cdHeader.writeUInt16LE(0, 32);         // comment len
-      cdHeader.writeUInt16LE(0, 34);         // disk start
-      cdHeader.writeUInt16LE(0, 36);         // internal attrs
-      const isExec = file.relPath.endsWith('.command') || file.relPath.endsWith('.sh');
-      const unixMode = isExec ? 0o100755 : 0o100644;
-      cdHeader.writeUInt32LE((unixMode << 16) >>> 0, 38); // external attrs (Unix perms)
-      cdHeader.writeUInt32LE(offset, 42);    // local header offset
-
-      centralParts.push(cdHeader, zipName);
-      offset += localHeader.length + zipName.length + compressed.length;
-    }
-
-    const centralBuf = Buffer.concat(centralParts);
-    const eocd = Buffer.alloc(22);
-    eocd.writeUInt32LE(0x06054b50, 0);       // EOCD signature
-    eocd.writeUInt16LE(0, 4);                // disk number
-    eocd.writeUInt16LE(0, 6);                // disk with CD
-    eocd.writeUInt16LE(files.length, 8);     // entries on this disk
-    eocd.writeUInt16LE(files.length, 10);    // total entries
-    eocd.writeUInt32LE(centralBuf.length, 12); // CD size
-    eocd.writeUInt32LE(offset, 16);          // CD offset
-    eocd.writeUInt16LE(0, 20);               // comment len
-
-    return Buffer.concat([...localParts, centralBuf, eocd]);
-  }
-
-  app.get('/api/download-zip', (_req, res) => {
-    try {
-      const files = collectProjectFiles(__dirname);
-      const zipBuffer = buildClassicZip(files, 'pulsetype-game');
-      res.setHeader('Content-Type', 'application/zip');
-      res.setHeader('Content-Disposition', 'attachment; filename="pulsetype-game.zip"');
-      res.setHeader('Content-Length', String(zipBuffer.length));
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.status(200).end(zipBuffer);
-    } catch (err) {
-      console.error('ZIP build error:', err);
-      res.status(500).json({ error: 'Failed to generate ZIP archive' });
-    }
   });
 
   app.get('/api/rooms', (_req, res) => {

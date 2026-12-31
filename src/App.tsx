@@ -10,12 +10,9 @@ import {
   BarChart3,
   Trophy,
   Settings as SettingsIcon,
-  Code2,
-  Play,
   Menu,
   X,
   Cpu,
-  Download,
 } from 'lucide-react';
 import {
   Difficulty,
@@ -45,12 +42,10 @@ import { MultiplayerView } from './components/MultiplayerView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { ProgressView } from './components/ProgressView';
 import { SettingsView } from './components/SettingsView';
-import { FlutterBlueprintView } from './components/FlutterBlueprintView';
 import { WebRuntimeView } from './components/WebRuntimeView';
-import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/PWAInstallButton';
 import { useGamepad } from './hooks/useHardware';
 import { idbClearAll } from './utils/indexedDb';
-import { downloadProjectZip } from './utils/downloadZip';
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'arena', label: 'Play Arena', icon: Keyboard },
@@ -59,7 +54,6 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ 
   { id: 'progress', label: 'Progress', icon: Trophy },
   { id: 'runtime', label: 'Web Runtime', icon: Cpu },
   { id: 'settings', label: 'Settings', icon: SettingsIcon },
-  { id: 'flutter', label: 'Flutter Guide', icon: Code2 },
 ];
 
 export default function App() {
@@ -433,33 +427,6 @@ export default function App() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <PWAInstallButton compact />
-            <button
-              onClick={async () => {
-                const res = await downloadProjectZip();
-                if (!res.ok) {
-                  setActiveTab('runtime');
-                }
-              }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold text-slate-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              style={{ borderColor: theme.border }}
-            >
-              <Download className="w-3.5 h-3.5" />
-              ZIP
-            </button>
-            <button
-              onClick={() => {
-                setActiveTab('arena');
-                setLastResult(null);
-                if (!room) setAutoStartKey((k) => k + 1);
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Play className="w-3.5 h-3.5 fill-slate-950" />
-              Quick Play
-            </button>
-          </div>
         </header>
 
         {/* Mobile Drawer Nav */}
@@ -599,7 +566,6 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'flutter' && <FlutterBlueprintView theme={theme} />}
         </main>
       </div>
 

@@ -40,7 +40,7 @@ npm start
 1. **Sandboxed Security:** browser sandbox with `nosniff`, `no-referrer`, and restricted `Permissions-Policy` headers.
 2. **WebAssembly Engine:** scoring, combo multipliers, WPM math, and JS-vs-Wasm benchmark.
 3. **GPU Background:** WebGL2 shader background with WebGPU adapter detection.
-4. **Instant Play (PWA):** web app manifest and in-app install prompt.
+4. **Instant Play (PWA):** web app manifest.
 5. **Cross-Platform:** Windows, macOS, Linux, and ChromeOS via a modern browser and Node.js runtime.
 6. **Client-Side Storage:** IndexedDB for profile progress, settings, session logs, and cached word banks.
 7. **Offline Capability:** Service Worker precaching for smooth offline solo play after initial load.

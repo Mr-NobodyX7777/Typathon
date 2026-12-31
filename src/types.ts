@@ -4,8 +4,7 @@ export type NavTab =
   | 'analytics'
   | 'progress'
   | 'runtime'
-  | 'settings'
-  | 'flutter';
+  | 'settings';
 
 export type GameMode =
   | 'survival'
